@@ -1,6 +1,6 @@
 # 🎙️ BolChallan — Pan-India & Global Voice Wholesale, Credit & Export Assistant
 
-**🌐 Live Web App:** `https://YOUR_USERNAME.github.io/bolchallan/`
+**🌐 Live Web App:** https://riddhi3gwalior.github.io/BolChallan-app/
 
 A hands-free, voice-first order, credit (`udhaar`), advance payment, and domestic/international dispatch challan web app built for Indian wholesale hubs and global exporters.
 

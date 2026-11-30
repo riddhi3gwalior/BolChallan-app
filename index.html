@@ -73,6 +73,12 @@
       <button type="button" class="preset-btn" onclick="runSample(5)">5. Market Noise</button>
     </div>
 
+    <div style="display:flex; gap:8px; margin-bottom:12px;">
+      <input id="manualInput" type="text" placeholder="Or speak via keyboard mic / type order here..." style="flex:1; padding:10px; border-radius:10px; border:1px solid #cbd5e1; font-size:13px;" />
+      <button type="button" onclick="runManual()" style="padding:10px 14px; border:none; border-radius:10px; background:#0f172a; color:#fff; font-weight:600; cursor:pointer;">Send</button>
+    </div>
+
+
     <div id="transcript" class="transcript">Tap mic or click a sample scenario above to test...</div>
 
     <div id="challanCard" class="challan">

@@ -232,3 +232,11 @@ if (SpeechRecognition) {
     document.getElementById('transcript').textContent = '⚠️ Mic error (' + event.error + '). Use sample buttons or retry.';
   };
 }
+
+function runManual() {
+  const inp = document.getElementById('manualInput');
+  if (inp && inp.value.trim()) {
+    processCommand(inp.value);
+    inp.value = '';
+  }
+}

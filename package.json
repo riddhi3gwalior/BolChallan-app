@@ -1,0 +1,12 @@
+{
+  "name": "bolchallan",
+  "version": "1.0.0",
+  "description": "Pan-India voice-first wholesale order, credit, and interstate dispatch challan app",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BolChallan — Pan-India & Global Voice Wholesale & Export</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: #f1f5f9; color: #0f172a; padding: 18px; }
+    .app { max-width: 580px; margin: 0 auto; background: #fff; border-radius: 16px; padding: 22px; box-shadow: 0 8px 28px rgba(15,23,42,0.08); }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+    h1 { margin: 0; font-size: 24px; color: #1d4ed8; }
+    .badge { font-size: 11px; font-weight: 700; background: #dbeafe; color: #1e40af; padding: 4px 10px; border-radius: 99px; }
+    .sub { font-size: 13px; color: #64748b; margin-bottom: 14px; }
+    .controls { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+    select { padding: 11px; border-radius: 10px; border: 1px solid #cbd5e1; font-size: 13px; background: #f8fafc; max-width: 230px; }
+    .mic-btn { flex: 1; min-width: 180px; padding: 13px; font-size: 15px; font-weight: 700; border: none; border-radius: 12px; background: #2563eb; color: #fff; cursor: pointer; }
+    .mic-btn.listening { background: #dc2626; }
+    .presets { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+    .preset-btn { font-size: 11.5px; padding: 7px 10px; border-radius: 8px; border: 1px solid #cbd5e1; background: #f8fafc; cursor: pointer; font-weight: 500; }
+    .preset-btn:hover { background: #e2e8f0; }
+    .transcript { background: #f8fafc; border: 1px dashed #94a3b8; padding: 11px; border-radius: 10px; font-size: 13.5px; min-height: 46px; margin-bottom: 14px; color: #334155; }
+    .challan { border: 2px solid #1e293b; border-radius: 12px; padding: 16px; background: #fffbeb; }
+    .challan.export-mode { background: #f0f9ff; border-color: #0369a1; }
+    .challan-header { display: flex; justify-content: space-between; font-weight: 700; border-bottom: 1px solid #cbd5e1; padding-bottom: 8px; margin-bottom: 8px; font-size: 15px; }
+    .meta-strip { display: flex; justify-content: space-between; font-size: 12px; color: #334155; background: rgba(254, 243, 199, 0.85); padding: 6px 10px; border-radius: 6px; margin-bottom: 10px; font-weight: 600; }
+    .challan.export-mode .meta-strip { background: #e0f2fe; color: #0c4a6e; }
+    .item-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 6px; border-bottom: 1px solid #e2e8f0; font-size: 14px; }
+    .item-row.checked { background: #dcfce7; border-radius: 6px; color: #166534; font-weight: 600; }
+    .item-row.unclear { background: #fef08a; border-radius: 6px; }
+    .payment-box { margin-top: 12px; padding: 10px; background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13px; }
+    .pay-row { display: flex; justify-content: space-between; margin: 3px 0; }
+    .pay-due { font-weight: 800; color: #b91c1c; border-top: 1px dashed #cbd5e1; padding-top: 5px; margin-top: 5px; }
+    .warn { background: #fef08a; border: 1px solid #eab308; color: #854d0e; padding: 10px; border-radius: 8px; font-size: 13px; margin-top: 12px; display: none; font-weight: 500; }
+    .reply-box { background: #eff6ff; border-left: 4px solid #2563eb; padding: 10px 12px; border-radius: 6px; font-size: 13px; color: #1e3a8a; margin-top: 12px; display: none; }
+    .footer-row { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; padding-top: 10px; border-top: 1px solid #cbd5e1; }
+    .clear-btn { background: transparent; border: 1px solid #94a3b8; padding: 6px 12px; border-radius: 8px; font-size: 12px; cursor: pointer; }
+    .total { font-weight: 800; font-size: 17px; color: #0f172a; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="top-bar">
+      <h1>🎙️ BolChallan</h1>
+      <span class="badge">All-India (28 States) + Export</span>
+    </div>
+    <div class="sub">Voice Wholesale Order, Udhaar Credit & Global Dispatch Assistant</div>
+
+    <div class="controls">
+      <select id="langSelect" aria-label="Language">
+        <option value="hi-IN">Hindi / Hinglish (हिन्दी)</option>
+        <option value="gu-IN">Gujarati (ગુજરાતી)</option>
+        <option value="mr-IN">Marathi (मराठी)</option>
+        <option value="ta-IN">Tamil (தமிழ்)</option>
+        <option value="te-IN">Telugu (తెలుగు)</option>
+        <option value="kn-IN">Kannada (ಕನ್ನಡ)</option>
+        <option value="ml-IN">Malayalam (മലയാളം)</option>
+        <option value="bn-IN">Bengali (বাংলা)</option>
+        <option value="pa-IN">Punjabi (ਪੰਜਾਬੀ)</option>
+        <option value="or-IN">Odia (ଓଡ଼ିଆ)</option>
+        <option value="ur-IN">Urdu (اردو)</option>
+        <option value="en-IN">Indian English</option>
+        <option value="en-US">Global English (Export)</option>
+      </select>
+      <button id="micBtn" type="button" class="mic-btn">🎤 Tap & Speak Order</button>
+    </div>
+
+    <div class="presets">
+      <button type="button" class="preset-btn" onclick="runSample(1)">1. India Interstate</button>
+      <button type="button" class="preset-btn" onclick="runSample(2)">2. Global Export (USD)</button>
+      <button type="button" class="preset-btn" onclick="runSample(3)">3. Advance & Udhaar</button>
+      <button type="button" class="preset-btn" onclick="runSample(4)">4. Dispatch Check</button>
+      <button type="button" class="preset-btn" onclick="runSample(5)">5. Market Noise</button>
+    </div>
+
+    <div id="transcript" class="transcript">Tap mic or click a sample scenario above to test...</div>
+
+    <div id="challanCard" class="challan">
+      <div class="challan-header">
+        <span id="partyName">Party: —</span>
+        <span id="transportName">Transport: —</span>
+      </div>
+      <div class="meta-strip">
+        <span id="stateInfo">Route: Gujarat Local (CGST+SGST)</span>
+        <span id="ewayInfo">Compliance: Standard Challan</span>
+      </div>
+
+      <div id="itemsList">No items added yet.</div>
+
+      <div class="payment-box">
+        <div class="pay-row"><span>Previous Outstanding (Udhaar):</span><span id="prevDue">₹0</span></div>
+        <div class="pay-row"><span>Pre-Order Advance Paid:</span><span id="advancePaid">- ₹0</span></div>
+        <div class="pay-row pay-due"><span>Net Balance Due on Dispatch:</span><span id="netBalance">₹0</span></div>
+      </div>
+
+      <div id="warnBox" class="warn"></div>
+      <div id="replyBox" class="reply-box"></div>
+
+      <div class="footer-row">
+        <button type="button" class="clear-btn" onclick="resetChallan()">Reset Challan</button>
+        <div id="grandTotal" class="total">Order Total: ₹0</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
